@@ -1,70 +1,61 @@
-## How to integrate  HTML With FLASK
-## HTTP verbs - GET and POST
+### Integrate HTML With Flask
+### HTTP verb GET And POST
 
-from flask import Flask, render_template, request
-# wsgi  application instance
-app = Flask(__name__)
-@app.route('/')  #decorator to define route
+##Jinja2 template engine
+'''
+{%...%} conditions,for loops
+{{    }} expressions to print output
+{#....#} this is for comments
+'''
+from flask import Flask,redirect,url_for,render_template,request
+
+app=Flask(__name__)
+
+@app.route('/')
 def welcome():
-    #return 'Welcome to the Flask Application! here we go!'
     return render_template('index.html')
-@app.route('/members')
-def members():
-    return 'Welcome to the members page!'
 
-
-## Build Url Dynamically
-from flask import url_for, redirect
-@app.route('/success/<float:score>')
+@app.route('/success/<int:score>')
 def success(score):
-    res = ''  
-    if score >= 35:
-        res = 'success'
+    res=""
+    if score>=50:
+        res="PASS"
     else:
-        res= 'fail'
-    
-    #return f"the person has passed with score {score}"
-    return render_template('result.html', result=res, score=score)
+        res='FAIL'
+    exp={'score':score,'res':res}
+    return render_template('result.html',result=exp)
 
 
-@app.route('/fail/<float:score>')
+@app.route('/fail/<int:score>')
 def fail(score):
-    return f"the person has failed with score {score}"
+    return "The Person has failed and the marks is "+ str(score)
 
-### Result Checker
-@app.route('/result/<int:marks>')
-def result(marks):
-    result = ''  
-    if marks >= 35:
-        result = 'success'
+### Result checker
+@app.route('/results/<int:marks>')
+def results(marks):
+    result=""
+    if marks<50:
+        result='fail'
     else:
-        result = 'fail'
-    #return f'The person has {result} with marks {marks}'
-    redirect_url = url_for(result, score=marks)
-    return redirect(redirect_url)
+        result='success'
+    return redirect(url_for(result,score=marks))
 
-### Result checker with submit HTML Template
-@app.route('/submit', methods=['GET', 'POST'])
+### Result checker submit html page
+@app.route('/submit',methods=['POST','GET'])
 def submit():
-    if request.method == "POST":
-        def to_float(val):
-            try:
-                return float(val)
-            except (TypeError, ValueError):
-                return 0.0
+    total_score=0
+    if request.method=='POST':
+        science=float(request.form['science'])
+        maths=float(request.form['maths'])
+        c=float(request.form['c'])
+        data_science=float(request.form['datascience'])
+        total_score=(science+maths+c+data_science)/4
+    res=""
+    return redirect(url_for('success',score=total_score))
 
-        science = to_float(request.form.get('Science', '').strip())
-        maths = to_float(request.form.get('Maths', '').strip())
-        C = to_float(request.form.get('C', '').strip())
-        DSA = to_float(request.form.get('DSA', '').strip())
-
-        total_score = (science + maths + C + DSA) / 4
-        res = 'success' if total_score >= 35 else 'fail'
-
-        return render_template('result.html', score=total_score, res=res)
-
-    return render_template('submit.html')
+    
 
 
-if __name__ == '__main__': 
-    app.run(debug=True) 
+
+if __name__=='__main__':
+    app.run(debug=True)
