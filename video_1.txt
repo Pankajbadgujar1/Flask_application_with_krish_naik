@@ -1,0 +1,25 @@
+Overview of Flask Framework
+
+Flask is a lightweight web application framework written in Python that allows developers to create web applications and APIs efficiently.
+It is particularly suited for developing end-to-end projects, including machine learning applications.
+Flask is designed for ease of use for those familiar with Python, making it a popular choice for web development.
+Key Features of Flask
+
+Flask is built on the WSGI (Web Server Gateway Interface) concept, which standardizes communication between web servers and applications.
+It incorporates the Jinja2 templating engine, allowing developers to create dynamic HTML pages by combining templates with data sources.
+The framework is flexible and modular, enabling developers to add extensions as needed for added functionality.
+Understanding WSGI
+
+WSGI stands for Web Server Gateway Interface and is a standard for Python web applications to communicate with web servers.
+It acts as a bridge between the web server (e.g., Apache, IIS) and the web application, facilitating HTTP requests and responses.
+WSGI is essential for hosting web applications, as it allows requests from clients to be processed and generate appropriate responses.
+Introduction to Jinja2
+
+Jinja2 is a powerful templating engine for Python used in Flask to render dynamic web pages.
+It allows developers to combine templates with data from various sources, such as databases or machine learning models, to create interactive user experiences.
+The system enables dynamic page rendering, meaning content can change based on user input or data processing, enhancing user engagement.
+Flask Development Community
+
+Flask was developed by Armin Ronacher, who leads an international group of Python developers known as Poco.
+The community around Flask is active, providing resources and support for both beginners and experienced developers.
+Continued learning and development in Flask are encouraged, with resources available for creating comprehensive applications and understanding advanced concepts.
