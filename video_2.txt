@@ -1,0 +1,30 @@
+INTRODUCTION TO FLASK AND VS CODE SETUP
+
+Flask is a lightweight web framework ideal for building web applications in Python.
+Visual Studio Code (VS Code) is a popular IDE that offers useful extensions for Flask development.
+Setting up VS Code for Flask involves installing necessary extensions and configuring the environment.
+INSTALLING REQUIRED EXTENSIONS
+
+Key extensions for Flask development in VS Code include the Python extension and Flask Snippets.
+Extensions enhance productivity by providing features like code completion and syntax highlighting.
+Users can find and install extensions directly from the VS Code marketplace.
+CONFIGURING THE DEVELOPMENT ENVIRONMENT
+
+Ensure that Python is properly installed on your system for Flask to function correctly.
+Create a virtual environment to manage dependencies specific to your Flask project.
+Use terminal commands in VS Code to set up and activate the virtual environment efficiently.
+RUNNING FLASK APPLICATIONS
+
+To run a Flask application, use the terminal to navigate to the project directory and execute the app.
+Flask’s built-in server should be utilized for testing during development.
+Debugging tools in VS Code can help troubleshoot issues as you develop your application.
+BEST PRACTICES FOR FLASK DEVELOPMENT
+
+Organize your project structure to separate application logic and static files effectively.
+Regularly update your dependencies to ensure security and compatibility.
+Utilize Flask's built-in features, such as routing and templates, to streamline development.
+ENGAGING WITH THE COMMUNITY
+
+Following channels like Krish Naik on platforms like YouTube can provide valuable tutorials and insights.
+Joining forums and discussion groups can help resolve queries and share knowledge with other developers.
+Contributing to open-source Flask projects can enhance your skills and expand your network.
